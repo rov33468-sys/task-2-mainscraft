@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora Studio — Bespoke Digital Design & Development</title>
+  <meta name="description" content="Nexora Studio is a premium creative agency specializing in brand identity, high-end web development, UI/UX systems, and digital growth strategy.">
+  
+  <!-- Google Fonts Connection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------------------------------------------
+       1. DESIGN SYSTEM & CSS VARIABLES
+       ---------------------------------------------------- */
+    :root {
+      --bg-cream: #f9f5ef;
+      --bg-cream-pure: #ffffff;
+      --text-dark: #1a1a18;
+      --text-muted: #5e5e5a;
+      --accent-gold: #b8935a;
+      --accent-gold-light: rgba(184, 147, 90, 0.1);
+      --accent-green: #2d4a3e;
+      --accent-green-light: #e2ede8;
+      --border-color: rgba(26, 26, 24, 0.08);
+      
+      --font-heading: 'Playfair Display', serif;
+      --font-subtitle: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ----------------------------------------------------
+       2. TYPOGRAPHY & UTILITIES
+       ---------------------------------------------------- */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    p {
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .italic-gold {
+      font-family: var(--font-subtitle);
+      font-style: italic;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----------------------------------------------------
+       3. NAVIGATION BAR
+       ---------------------------------------------------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 80px;
+      background: rgba(249, 245, 239, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      transition: var(--transition-smooth);
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .nav-brand-logo {
+      width: 24px;
+      height: 24px;
+      background-color: var(--accent-gold);
+      mask: radial-gradient(circle, transparent 35%, black 36%);
+      -webkit-mask: radial-gradient(circle, transparent 35%, black 36%);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-dark);
+      position: relative;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      background-color: var(--accent-gold);
+      border-radius: 50%;
+      transform: translateX(-50%) scale(0);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-link.active::after {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Hamburger Menu Button */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 105;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--text-dark);
+      margin: 5px 0;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-menu {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      background-color: var(--bg-cream);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+      pointer-events: none;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu-link {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-menu-link:hover, .mobile-menu-link.active {
+      color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    /* ----------------------------------------------------
+       4. MAIN LAYOUT AND TRANSITIONS
+       ---------------------------------------------------- */
+    main {
+      flex: 1;
+      position: relative;
+    }
+
+    .page-section {
+      display: none;
+      padding: 4rem 0 6rem 0;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: pageFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----------------------------------------------------
+       5. BUTTONS AND LINKS
+       ---------------------------------------------------- */
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1.1rem 2.2rem;
+      border-radius: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary {
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--text-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-cream-pure);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-dark);
+      border: 1px solid var(--text-dark);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    /* ----------------------------------------------------
+       6. HOME PAGE COMPONENTS
+       ---------------------------------------------------- */
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+      padding: 4rem 0;
+    }
+
+    .hero-content {
+      max-width: 620px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-subtitle);
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--accent-gold);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Interactive Card Stack Visual */
+    .hero-visual {
+      position: relative;
+      height: 480px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .visual-card {
+      position: absolute;
+      width: 85%;
+      border-radius: 12px;
+      padding: 2.2rem;
+      box-shadow: 0 15px 35px rgba(26, 26, 24, 0.06), 0 5px 15px rgba(26, 26, 24, 0.03);
+      transition: var(--transition-smooth);
+    }
+
+    .visual-card.card-green {
+      background-color: var(--accent-green);
+      color: var(--bg-cream);
+      bottom: 20px;
+      left: 10px;
+      transform: rotate(-4deg);
+      z-index: 1;
+    }
+
+    .visual-card.card-green p {
+      color: rgba(249, 245, 239, 0.8);
+      font-size: 0.95rem;
+      margin-top: 1rem;
+    }
+
+    .visual-card.card-dark {
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      top: 60px;
+      right: 10px;
+      transform: rotate(3deg);
+      z-index: 2;
+    }
+
+    .visual-card.card-dark .card-stat {
+      font-size: 2.8rem;
+      font-family: var(--font-heading);
+      color: var(--accent-gold);
+      line-height: 1.1;
+      margin-top: 0.5rem;
+    }
+
+    .visual-card.card-cream {
+      background-color: var(--bg-cream-pure);
+      border: 1px solid rgba(26, 26, 24, 0.08);
+      color: var(--text-dark);
+      top: 20px;
+      left: 40px;
+      transform: rotate(-1deg);
+      z-index: 3;
+    }
+
+    .visual-card.card-cream h4 {
+      font-size: 1.4rem;
+      margin: 0.8rem 0;
+      font-weight: 500;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      background: var(--bg-cream);
+      border: 1px solid rgba(26, 26, 24, 0.06);
+      text-transform: uppercase;
+    }
+
+    /* Card Stack Hover Effect */
+    .hero-visual:hover .card-green {
+      transform: rotate(-7deg) translate(-15px, 10px);
+      box-shadow: 0 20px 45px rgba(45, 74, 62, 0.15);
+    }
+
+    .hero-visual:hover .card-dark {
+      transform: rotate(6deg) translate(15px, -10px);
+      box-shadow: 0 20px 45px rgba(26, 26, 24, 0.18);
+    }
+
+    .hero-visual:hover .card-cream {
+      transform: rotate(0deg) translate(5px, -15px);
+      box-shadow: 0 25px 45px rgba(26, 26, 24, 0.12);
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 4rem auto;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+    }
+
+    .service-card {
+      background-color: var(--bg-cream-pure);
+      border: 1px solid rgba(26, 26, 24, 0.05);
+      border-radius: 8px;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      min-height: 320px;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(26, 26, 24, 0.05);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-top h3 {
+      font-size: 1.6rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .service-top p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .service-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+      align-self: flex-start;
+      margin-top: 2rem;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover .service-arrow {
+      transform: translateX(6px);
+    }
+
+    /* Full-Width Stats Bar */
+    .stats-bar {
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(249, 245, 239, 0.05);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      color: var(--accent-gold);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(249, 245, 239, 0.6);
+    }
+
+    /* ----------------------------------------------------
+       7. ABOUT PAGE COMPONENTS
+       ---------------------------------------------------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: stretch;
+      padding: 2rem 0 4rem 0;
+    }
+
+    /* Decorative green quote box */
+    .about-quote-container {
+      background-color: var(--accent-green);
+      color: var(--bg-cream);
+      padding: 4rem 3rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      min-height: 420px;
+      box-shadow: 0 15px 30px rgba(45, 74, 62, 0.1);
+    }
+
+    .about-quote-container blockquote {
+      font-family: var(--font-subtitle);
+      font-size: 2.2rem;
+      font-style: italic;
+      line-height: 1.4;
+      font-weight: 400;
+      position: relative;
+    }
+
+    .about-quote-container blockquote::before {
+      content: '“';
+      position: absolute;
+      top: -30px;
+      left: -20px;
+      font-size: 6rem;
+      font-family: var(--font-heading);
+      color: rgba(184, 147, 90, 0.2);
+      line-height: 1;
+    }
+
+    .quote-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(184, 147, 90, 0.12);
+      border: 1px solid rgba(184, 147, 90, 0.3);
+      border-radius: 50px;
+      align-self: flex-start;
+      margin-top: 3rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-gold);
+      border-radius: 50%;
+      animation: badgePulse 2s infinite ease-in-out;
+    }
+
+    .badge-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--bg-cream);
+    }
+
+    @keyframes badgePulse {
+      0% { transform: scale(0.8); opacity: 0.5; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.8); opacity: 0.5; }
+    }
+
+    /* About Story Content */
+    .about-story {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-story h3 {
+      font-size: 2.2rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .about-story p {
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Core Values Bullets */
+    .values-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .values-list li {
+      position: relative;
+      padding-left: 2.2rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .values-list li .bullet-marker {
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+      line-height: 1;
+      top: 2px;
+    }
+
+    /* Team Grid Section */
+    .team-section {
+      padding: 6rem 0 2rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .team-card {
+      background: var(--bg-cream-pure);
+      border: 1px solid rgba(26, 26, 24, 0.05);
+      border-radius: 8px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(26, 26, 24, 0.04);
+    }
+
+    .team-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green) 0%, var(--text-dark) 100%);
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem auto;
+      border: 2px solid rgba(184, 147, 90, 0.25);
+      transition: var(--transition-smooth);
+    }
+
+    .team-card:hover .team-avatar {
+      transform: scale(1.06) rotate(3deg);
+      border-color: rgba(184, 147, 90, 0.7);
+    }
+
+    .team-card h4 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .team-card .team-role {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    /* ----------------------------------------------------
+       8. CONTACT PAGE COMPONENTS
+       ---------------------------------------------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6rem;
+      align-items: start;
+      padding: 2rem 0 4rem 0;
+    }
+
+    .contact-info {
+      padding-top: 1rem;
+    }
+
+    .contact-info-title {
+      font-size: 2.4rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info-desc {
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .detail-item {
+      border-left: 2px solid var(--accent-gold);
+      padding-left: 1.5rem;
+    }
+
+    .detail-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-value {
+      font-size: 1.2rem;
+      font-family: var(--font-heading);
+      color: var(--text-dark);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Contact Form Styling */
+    .contact-form-container {
+      background: var(--bg-cream-pure);
+      border: 1px solid rgba(26, 26, 24, 0.06);
+      border-radius: 8px;
+      padding: 3.5rem 3rem;
+      box-shadow: 0 15px 35px rgba(26, 26, 24, 0.03);
+    }
+
+    .contact-form-title {
+      font-size: 1.8rem;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    .form-group {
+      margin-bottom: 2.2rem;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.18);
+      padding: 0.8rem 0;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      border-radius: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-bottom-color: var(--accent-gold);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%231a1a18' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0px center;
+      padding-right: 1.5rem;
+    }
+
+    .input-error {
+      border-bottom-color: #d9534f !important;
+      box-shadow: 0 1px 0 #d9534f;
+    }
+
+    .btn-submit {
+      width: 100%;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1.2rem;
+      background-color: var(--text-dark);
+      color: var(--bg-cream);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-gold);
+      color: var(--bg-cream-pure);
+      transform: translateY(-2px);
+    }
+
+    /* Form Dynamic Notifications */
+    .success-alert {
+      background-color: var(--accent-green-light);
+      border-left: 4px solid var(--accent-green);
+      color: var(--text-dark);
+      padding: 1.8rem;
+      margin-top: 2rem;
+      border-radius: 4px;
+      animation: alertSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .success-alert h4 {
+      font-family: var(--font-heading);
+      color: var(--accent-green);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-alert p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      opacity: 0.85;
+    }
+
+    @keyframes alertSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----------------------------------------------------
+       9. FOOTER
+       ---------------------------------------------------- */
+    footer {
+      background-color: var(--text-dark);
+      color: rgba(249, 245, 239, 0.6);
+      padding: 4rem 0 3rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(249, 245, 239, 0.05);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .footer-logo {
+      color: var(--bg-cream);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-right {
+      color: rgba(249, 245, 239, 0.4);
+    }
+
+    /* ----------------------------------------------------
+       10. RESPONSIVE MEDIA QUERIES (max-width: 680px)
+       ---------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 4.5rem;
+        text-align: center;
+      }
+      .hero-content {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      /* Navigation */
+      .navbar-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: block;
+      }
+
+      /* Sections & Grid Collapse */
+      .page-section {
+        padding: 2.5rem 0 4.5rem 0;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      .hero-subtitle {
+        font-size: 1.35rem;
+      }
+      
+      .about-quote-container {
+        padding: 3rem 2rem;
+        min-height: 340px;
+      }
+      .about-quote-container blockquote {
+        font-size: 1.75rem;
+      }
+
+      .contact-form-container {
+        padding: 2.5rem 1.8rem;
+      }
+
+      .stats-bar {
+        padding: 4rem 0;
+      }
+
+      .footer-grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      .footer-left {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .btn-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Frosted-Glass Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a onclick="showPage('home')" class="nav-brand" href="#home" aria-label="Nexora Studio Home">
+        <span class="nav-brand-logo"></span>
+        <span class="nav-brand-text">NEXORA</span>
+      </a>
+      
+      <!-- Desktop Menu Links -->
+      <ul class="navbar-links">
+        <li><a onclick="showPage('home')" data-page="home" class="nav-link active">Home</a></li>
+        <li><a onclick="showPage('about')" data-page="about" class="nav-link">About</a></li>
+        <li><a onclick="showPage('contact')" data-page="contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger Toggler (Mobile) -->
+      <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" id="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Full-screen Drawer Menu -->
+  <div class="mobile-menu" id="mobile-drawer">
+    <a onclick="showPage('home')" data-page="home" class="mobile-menu-link active">Home</a>
+    <a onclick="showPage('about')" data-page="about" class="mobile-menu-link">About</a>
+    <a onclick="showPage('contact')" data-page="contact" class="mobile-menu-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- ----------------------------------------------------
+         PAGE: HOME
+         ---------------------------------------------------- -->
+    <section id="page-home" class="page-section active">
+      <div class="container">
+        <!-- Hero Layout -->
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="mono-tag">Creative Design Partner</span>
+            <h1 class="hero-title">Crafting digital experiences with <span class="italic-gold">human</span> touch.</h1>
+            <p class="hero-subtitle">We design interfaces that resonate and products that endure.</p>
+            <p class="hero-description">
+              Nexora Studio is a forward-thinking creative agency collaborating with visionaries to form elegant, sustainable digital ecosystems. We combine architectural design grids with functional development to build premium brand value.
+            </p>
+            <div class="btn-group">
+              <a onclick="showPage('contact')" class="btn btn-primary">Start a Project</a>
+              <a onclick="showPage('about')" class="btn btn-secondary">Our Philosophy</a>
+            </div>
+          </div>
+
+          <!-- Stacked Card Composites -->
+          <div class="hero-visual">
+            <!-- Forest Green Card -->
+            <div class="visual-card card-green">
+              <span class="mono-tag" style="color: var(--accent-gold);">Ethos</span>
+              <p style="font-family: var(--font-subtitle); font-style: italic; font-size: 1.45rem; line-height: 1.3;">
+                "Technology is nothing without craftsmanship."
+              </p>
+              <p>Tailored systems built to stand the test of ever-evolving web technologies.</p>
+            </div>
+
+            <!-- Dark Ink Card -->
+            <div class="visual-card card-dark">
+              <span class="mono-tag" style="color: var(--accent-gold);">Validation</span>
+              <div class="card-stat">99.2%</div>
+              <p style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(249, 245, 239, 0.65); margin-top: 0.3rem;">
+                Client Retention Rate
+              </p>
+            </div>
+
+            <!-- Warm White Card -->
+            <div class="visual-card card-cream">
+              <span class="mono-tag">Nexora Studio</span>
+              <h4>Bespoke Digital Agency</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">We create responsive websites, brand architectures, and custom interaction structures.</p>
+              <div class="tag-container">
+                <span class="tag">Branding</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">WebGL</span>
+                <span class="tag">SEO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Grid (Home Page Segment) -->
+      <div class="services-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="mono-tag">Expertise</span>
+            <h2 class="section-title">Selected Specializations</h2>
+            <p>Our multidisciplinary team applies detailed visual craftsmanship and clean layout engineering to support high-growth brands globally.</p>
+          </div>
+
+          <div class="services-grid">
+            <!-- Service 1: Brand & Identity -->
+            <div class="service-card">
+              <div class="service-top">
+                <span class="mono-tag">01 / Aesthetics</span>
+                <h3>Brand & Identity</h3>
+                <p>Establishing unique visual strategies, typographic standards, color theory models, and brand guidelines that resonate across mediums.</p>
+              </div>
+              <span class="service-arrow">✦ Details &rarr;</span>
+            </div>
+
+            <!-- Service 2: Web Development -->
+            <div class="service-card">
+              <div class="service-top">
+                <span class="mono-tag">02 / Code</span>
+                <h3>Web Development</h3>
+                <p>Architecting custom web applications with semantic layouts, clean interactions, responsive styling, and fast loading parameters.</p>
+              </div>
+              <span class="service-arrow">✦ Details &rarr;</span>
+            </div>
+
+            <!-- Service 3: UI/UX Design -->
+            <div class="service-card">
+              <div class="service-top">
+                <span class="mono-tag">03 / Interaction</span>
+                <h3>UI/UX Design</h3>
+                <p>Designing digital environments, user flow states, interactive prototypes, and modular component design systems that feel organic.</p>
+              </div>
+              <span class="service-arrow">✦ Details &rarr;</span>
+            </div>
+
+            <!-- Service 4: Growth Strategy -->
+            <div class="service-card">
+              <div class="service-top">
+                <span class="mono-tag">04 / Performance</span>
+                <h3>Growth Strategy</h3>
+                <p>Aligning data matrices, search engine ranking procedures, search intent optimizations, and conversion parameters to boost product scaling.</p>
+              </div>
+              <span class="service-arrow">✦ Details &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Width Dark Stats Bar -->
+      <div class="stats-bar">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">150+</span>
+              <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">40+</span>
+              <span class="stat-label">Global Brands</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">4.9/5</span>
+              <span class="stat-label">Creative Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">8+</span>
+              <span class="stat-label">Years of Craft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------
+         PAGE: ABOUT
+         ---------------------------------------------------- -->
+    <section id="page-about" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-tag">Who We Are</span>
+          <h2 class="section-title">A modern collective of digital craftsmen.</h2>
+          <p>We work at the intersection of classical typography layout design and contemporary web technology implementation.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Green Quote Container -->
+          <div class="about-quote-container">
+            <blockquote>
+              "We believe that digital interfaces should feel as warm, deliberate, and tactile as a beautifully printed editorial book."
+            </blockquote>
+            <div class="quote-badge">
+              <span class="badge-dot"></span>
+              <span class="badge-text">Nexora Est. 2018</span>
+            </div>
+          </div>
+
+          <!-- Right Narrative + Values List -->
+          <div class="about-story">
+            <h3>Human-centered solutions over algorithmic default.</h3>
+            <p>
+              Founded in 2018, Nexora Studio was established as a counter-movement to standardized, template-based websites. We partner with innovators who value attention to detail, editorial layout hierarchies, and unique design identities.
+            </p>
+            <p>
+              Our process is highly collaborative and intentional. We do not rush; we build systems designed to stand out in a saturated digital landscape.
+            </p>
+            
+            <ul class="values-list">
+              <li>
+                <span class="bullet-marker">✦</span>
+                <strong>Uncompromising Details:</strong> Custom grid configurations and intentional font pairing choices.
+              </li>
+              <li>
+                <span class="bullet-marker">✦</span>
+                <strong>Modern Performance:</strong> Built on semantic, clean-code layouts optimized for user speed.
+              </li>
+              <li>
+                <span class="bullet-marker">✦</span>
+                <strong>High-Touch Collaboration:</strong> Partnering directly with stakeholders for custom-tailored results.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+          <h3 class="section-title" style="text-align: center; margin-bottom: 4rem;">Core Creators</h3>
+          <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card">
+              <div class="team-avatar">EH</div>
+              <h4>Evelyn Hawthorne</h4>
+              <span class="team-role">Creative Director</span>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="team-card">
+              <div class="team-avatar">MK</div>
+              <h4>Marcus Kaelen</h4>
+              <span class="team-role">Lead Developer</span>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="team-card">
+              <div class="team-avatar">SL</div>
+              <h4>Sophia Laurent</h4>
+              <span class="team-role">Brand Strategist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------
+         PAGE: CONTACT
+         ---------------------------------------------------- -->
+    <section id="page-contact" class="page-section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Column Contact Info Details -->
+          <div class="contact-info">
+            <span class="mono-tag">Connect</span>
+            <h2 class="contact-info-title">Let's craft something lasting.</h2>
+            <p class="contact-info-desc">
+              Have a vision, a design system to implement, or a digital presence to rebuild? Reach out and we will schedule an initial review call within 24 hours.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="detail-item">
+                <span class="detail-label">Email Us</span>
+                <div><a href="mailto:hello@nexorastudio.com" class="detail-value">hello@nexorastudio.com</a></div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label">Call the Studio</span>
+                <div><a href="tel:+14158903450" class="detail-value">+1 (415) 890-3450</a></div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label">Studio Address</span>
+                <div class="detail-value">450 Sutter St, San Francisco, CA</div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label">Studio Hours</span>
+                <div class="detail-value">Mon — Fri, 9am — 6pm PST</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column Contact Form -->
+          <div class="contact-form-container">
+            <h3 class="contact-form-title">Project Inquiry</h3>
+            <form id="contact-form" onsubmit="return handleFormSubmit(event)" novalidate>
+              <div class="form-group">
+                <label for="form-name" class="form-label">Name</label>
+                <input type="text" id="form-name" class="form-control" placeholder="What should we call you?" required>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email Address</label>
+                <input type="email" id="form-email" class="form-control" placeholder="yourname@domain.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="form-service" class="form-label">Interested Service</label>
+                <select id="form-service" class="form-control">
+                  <option value="Brand & Identity">Brand & Identity</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Growth Strategy">Growth Strategy</option>
+                  <option value="General Collaboration">General Collaboration</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message" class="form-label">Tell us about your project</label>
+                <textarea id="form-message" class="form-control" placeholder="Brief details about your vision, schedule, and scope..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit">Submit Inquiry</button>
+            </form>
+
+            <!-- Inline Validation Green Success Notification Container -->
+            <div id="form-success" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-left">
+        <a onclick="showPage('home')" class="footer-logo" href="#home" aria-label="Nexora Studio Home">NEXORA STUDIO</a>
+        <span>&copy; <span id="current-year">2026</span> Nexora. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span>Handcrafted with precision &amp; care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ----------------------------------------------------
+       VANILLA JAVASCRIPT ROUTING & LOGIC
+       ---------------------------------------------------- */ -->
+  <script>
+    // Set dynamic current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. JavaScript Routing logic: showPage(pageId)
+    function showPage(pageId) {
+      // Hide all pages
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show requested page section
+      const activeSection = document.getElementById(`page-${pageId}`);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+
+      // Update active nav-link highlighting (Desktop links)
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Update active mobile-menu-link highlighting
+      const mobileLinks = document.querySelectorAll('.mobile-menu-link');
+      mobileLinks.forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Update browser URL hash parameters
+      if (history.pushState) {
+        history.pushState(null, null, `#${pageId}`);
+      } else {
+        location.hash = `#${pageId}`;
+      }
+
+      // Smooth scroll to top when changing section
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+      // Close mobile menu drawer if open
+      closeMobileMenu();
+    }
+
+    // 2. Mobile Menu Toggling
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+
+    function toggleMobileMenu() {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open');
+      
+      // Prevent scrolling when drawer is open
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // 3. Client Side routing listener for browser back/forward buttons
+    window.addEventListener('popstate', () => {
+      let page = location.hash.replace('#', '');
+      if (!page) page = 'home';
+      // Safety check: verify section exists
+      if (document.getElementById(`page-${page}`)) {
+        showPage(page);
+      }
+    });
+
+    // Run once on initial page load to verify starting hash
+    window.addEventListener('DOMContentLoaded', () => {
+      let page = location.hash.replace('#', '');
+      if (page && document.getElementById(`page-${page}`)) {
+        showPage(page);
+      }
+    });
+
+    // 4. Contact Form Validation
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('form-name');
+      const emailInput = document.getElementById('form-email');
+      const serviceSelect = document.getElementById('form-service');
+      const messageInput = document.getElementById('form-message');
+      const successContainer = document.getElementById('form-success');
+
+      // Reset styles and success containers
+      nameInput.classList.remove('input-error');
+      emailInput.classList.remove('input-error');
+      messageInput.classList.remove('input-error');
+      successContainer.style.display = 'none';
+
+      let validationFailed = false;
+      let errorAlertMessage = "Form validation failed:\n";
+
+      // Validate Name
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add('input-error');
+        errorAlertMessage += "• Name field cannot be left blank.\n";
+        validationFailed = true;
+      }
+
+      // Validate Email (Regex matching format name@domain.tld)
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput.value.trim()) {
+        emailInput.classList.add('input-error');
+        errorAlertMessage += "• Email field cannot be left blank.\n";
+        validationFailed = true;
+      } else if (!emailPattern.test(emailInput.value.trim())) {
+        emailInput.classList.add('input-error');
+        errorAlertMessage += "• Please specify a valid email address.\n";
+        validationFailed = true;
+      }
+
+      // Validate Message
+      if (!messageInput.value.trim()) {
+        messageInput.classList.add('input-error');
+        errorAlertMessage += "• Message field cannot be left blank.\n";
+        validationFailed = true;
+      }
+
+      // If validation fails, trigger system alert() dialog
+      if (validationFailed) {
+        alert(errorAlertMessage);
+        return false;
+      }
+
+      // If valid, build & render inline success alert box
+      successContainer.innerHTML = `
+        <div class="success-alert">
+          <h4>✦ Inquiry Sent Successfully</h4>
+          <p>Thank you, <strong>${nameInput.value.trim()}</strong>. Your inquiry regarding <strong>${serviceSelect.value}</strong> has been logged. Marcus from our web development team will contact you shortly at <strong>${emailInput.value.trim()}</strong>.</p>
+        </div>
+      `;
+      successContainer.style.display = 'block';
+
+      // Reset form variables
+      nameInput.value = '';
+      emailInput.value = '';
+      serviceSelect.selectedIndex = 0;
+      messageInput.value = '';
+
+      return false;
+    }
+  </script>
+</body>
+</html>
